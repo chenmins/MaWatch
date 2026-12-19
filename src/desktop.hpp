@@ -33,7 +33,7 @@ inline bool startupEnabled(const std::wstring& exe) {
   DWORD size=sizeof(value);
   auto rc=RegGetValueW(HKEY_CURRENT_USER,runKey,runName,RRF_RT_REG_SZ,nullptr,value,&size);
   if(rc!=ERROR_SUCCESS)return false;
-  return watch::startupCommand(exe)==value;
+  return watch::matchesStartup(exe,value);
 }
 inline bool firstRun() {
   Key k;

@@ -402,11 +402,11 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int){
   monitorStarted=GetTickCount64();
   systemChinese=prefersChinese();chinese=systemChinese;
   activateMessage=RegisterWindowMessageW(activationName);
-  const bool startInTray=watch::startHidden(args?args:L"");
+  const bool loginLaunch=watch::isLoginLaunch(args?args:L"");
   Handle singleton(CreateMutexW(nullptr,FALSE,L"Local\\MaWatch.Native.Desktop.v1"));
   const auto mutexError=GetLastError();
   if(singleton&&mutexError==ERROR_ALREADY_EXISTS){
-    if(!startInTray)activateExisting(true);
+    if(!loginLaunch)activateExisting(true);
     return 0;
   }
   if(!singleton){
@@ -434,7 +434,9 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int){
     if(!RegisterClassW(&c))throw std::runtime_error("Cannot register window");
     auto w=CreateWindowExW(0,c.lpszClassName,L"MA Watch",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX,CW_USEDEFAULT,CW_USEDEFAULT,635,493,nullptr,nullptr,instance,nullptr);
     if(!w)throw std::runtime_error("Cannot create window or start timer");
-    if(!(startInTray&&trayReady)){ShowWindow(w,SW_SHOW);UpdateWindow(w);}
+    ShowWindow(w,SW_SHOWNORMAL);
+    if(IsIconic(w)||!IsWindowVisible(w))ShowWindow(w,SW_RESTORE);
+    UpdateWindow(w);
     MSG msg;int result;
     while((result=GetMessageW(&msg,nullptr,0,0))>0){if(!IsDialogMessageW(w,&msg)){TranslateMessage(&msg);DispatchMessageW(&msg);}}
     return result<0?1:0;

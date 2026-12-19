@@ -12,7 +12,7 @@ MaWatch is a native Windows desktop watchdog for MaNGOS world and realm processe
 1. Exit any previous watchdog from its tray menu so two monitors do not start the same server.
 2. Extract `MaWatch.exe` beside the server executables. Keep your existing `restart.conf`; if none exists, MaWatch creates a template on first launch.
 3. Use **Settings → Save and apply** to validate and update the configuration without restarting MaWatch. The default template checks `mangosd.exe` and `realmd.exe` every 10 seconds. Removing a target does not stop that process.
-4. Close the window to send it to the system tray. Double-click the icon or reopen the EXE to restore the existing window. Select **Exit** in the tray menu to stop monitoring without terminating the servers. Startup after sign-in is enabled on first launch and can be unchecked.
+4. Close the window to send it to the system tray. Double-click the icon or reopen the EXE to restore the existing window. Select **Exit** in the tray menu to stop monitoring without terminating the servers. Startup after sign-in is enabled on first launch and opens the main window; it can be unchecked.
 
 Build targets: **Windows 7 SP1 and Windows 10, x86 and x64**. The MSVCRT LLVM-MinGW toolchain links the C++ runtime statically; no .NET installation is required. This is a preview: cross-builds and host-side logic tests are verified, but actual desktop acceptance on clean Windows systems remains pending. MaWatch is a process watchdog, not a game connectivity probe or a fix for server memory leaks.
 

@@ -65,18 +65,23 @@ inline std::string tail(std::istream& in, unsigned lines, std::size_t cap) {
   if(end>n){auto newline=s.find('\n');if(newline!=s.npos)return s.substr(newline+1);}
   return s;
 }
-inline bool startHidden(const std::wstring& arg){
+inline bool isLoginLaunch(const std::wstring& arg){
   auto begin=arg.find_first_not_of(L" \t"),end=arg.find_last_not_of(L" \t");
-  return begin!=arg.npos&&arg.substr(begin,end-begin+1)==L"/tray";
+  if(begin==arg.npos)return false;
+  const auto mode=arg.substr(begin,end-begin+1);
+  return mode==L"/startup"||mode==L"/tray";
 }
 inline std::wstring startupCommand(const std::wstring& exe){
   if(exe.size()<4 || exe[1]!=L':' || exe[2]!=L'\\' ||
      !((exe[0]>=L'A'&&exe[0]<=L'Z')||(exe[0]>=L'a'&&exe[0]<=L'z')) ||
      exe.find_first_of(L"\"\r\n")!=exe.npos || exe.find(L'\0')!=exe.npos)
     throw std::runtime_error("Startup requires an absolute drive path");
-  auto command=L"\""+exe+L"\" /tray";
+  auto command=L"\""+exe+L"\" /startup";
   if(command.size()>=260)throw std::runtime_error("Startup path is too long");
   return command;
+}
+inline bool matchesStartup(const std::wstring& path,const std::wstring& command){
+  return startupCommand(path)==command||L"\""+path+L"\" /tray"==command;
 }
 struct Retry {
   unsigned count=0; std::uint64_t after=0;
