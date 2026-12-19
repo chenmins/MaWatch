@@ -4,6 +4,12 @@
 
 MaWatch is a native Windows desktop watchdog for MaNGOS world and realm processes. It restarts missing processes with a bounded retry policy and shows or hides their classic console windows in the same desktop session. It is an independent implementation and does not include emulator binaries or code from the old watchdogs.
 
+## Simulation screenshot
+
+![MaWatch monitoring simulated mangosd.exe and realmd.exe, with uptime, PIDs, and launch counts](docs/images/mawatch-simulation.png)
+
+The simulation kit in use: both test processes are running, with separate launch histories.
+
 ## Download and run
 
 - **32-bit Windows:** `MaWatch-Windows-x86.zip`

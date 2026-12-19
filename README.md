@@ -4,6 +4,12 @@
 
 **MaWatch 是为 MaNGOS 编写的原生 Windows 桌面监控器。** 它监控世界服与登录服，异常退出时按间隔尝试拉起，并在同一桌面会话中显示或隐藏服务端的经典控制台。项目独立实现，不包含 MaNGOS 服务端文件，也没有复制第三方旧监控器源码。
 
+## 模拟测试截图
+
+![MaWatch 中文界面正在监控模拟 mangosd.exe 和 realmd.exe，窗口显示运行时长、PID 和启动次数](docs/images/mawatch-simulation.png)
+
+模拟包测试截图：两个测试进程均在运行，日志显示各自的启动记录。
+
 ## 下载与使用
 
 | 系统 | Release 文件 |
