@@ -1,0 +1,8 @@
+/bin/
+/dist/
+*.exe
+*.o
+*.zip
+restart.conf
+ma-watch.last-crash.log
+__pycache__/

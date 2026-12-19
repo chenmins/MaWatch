@@ -1,0 +1,15 @@
+#include <windows.h>
+101 ICON "art/ma-watch.ico"
+
+102 DIALOGEX 0, 0, 388, 280
+STYLE 0x80C800C4
+CAPTION "Settings"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "Language", 1101, 8, 10, 118, 11
+    COMBOBOX 1102, 130, 8, 245, 70, 0x50210003
+    LTEXT "Edit restart.conf. Changes apply when saved.", 1103, 8, 29, 366, 19
+    EDITTEXT 1104, 8, 50, 368, 195, 0x50B010C4
+    DEFPUSHBUTTON "Save and apply", IDOK, 216, 255, 90, 16
+    PUSHBUTTON "Cancel", IDCANCEL, 316, 255, 60, 16
+END

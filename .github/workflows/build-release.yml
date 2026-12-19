@@ -1,0 +1,64 @@
+name: Build and release MaWatch
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and build Windows x86 and x64
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run core tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mawatch-venv"
+          "$RUNNER_TEMP/mawatch-venv/bin/pip" install Pillow==11.3.0
+          PATH="$RUNNER_TEMP/mawatch-venv/bin:$PATH" bash scripts/check.sh
+      - name: Build and package
+        run: |
+          bash scripts/toolchain.sh "$RUNNER_TEMP/mawatch-tools"
+          TOOLCHAIN="$RUNNER_TEMP/mawatch-tools/llvm-mingw-20220906-msvcrt-ubuntu-18.04-x86_64/bin" bash build.sh
+          bash scripts/package.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: MaWatch-Windows
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    name: Publish version tag to Releases
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: MaWatch-Windows
+          path: dist
+      - name: Create or update release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-][0-9A-Za-z.-]+)?$ ]]
+          (cd dist; sha256sum -c SHA256SUMS.txt)
+          assets=(dist/MaWatch-Windows-x86.zip dist/MaWatch-Windows-x64.zip dist/SHA256SUMS.txt)
+          if gh release view "$VERSION_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$VERSION_TAG" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            options=(--verify-tag --generate-notes --repo "$GITHUB_REPOSITORY")
+            if [[ "$VERSION_TAG" == *-* ]]; then options+=(--prerelease); fi
+            gh release create "$VERSION_TAG" "${assets[@]}" "${options[@]}"
+          fi
