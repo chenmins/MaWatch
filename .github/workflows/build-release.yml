@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           [[ "$VERSION_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-][0-9A-Za-z.-]+)?$ ]]
           (cd dist; sha256sum -c SHA256SUMS.txt)
-          assets=(dist/MaWatch-Windows-x86.zip dist/MaWatch-Windows-x64.zip dist/SHA256SUMS.txt)
+          assets=(dist/MaWatch-Windows-x86.zip dist/MaWatch-Windows-x64.zip dist/MaWatch-Simulation-Windows-x86.zip dist/MaWatch-Simulation-Windows-x64.zip dist/SHA256SUMS.txt)
           if gh release view "$VERSION_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$VERSION_TAG" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"
           else

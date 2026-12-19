@@ -22,5 +22,17 @@ for arch in x86 x64; do
   rm -f "$out"
   (cd "$dir"; zip -q -r "$out" .)
   unzip -t "$out" | tail -1
+  sim="$tmp/sim-$arch"; mkdir -p "$sim/notices"
+  cp "bin/$arch/ma-watch.exe" "$sim/MaWatch.exe"
+  cp "bin/$arch/fake-server.exe" "$sim/mangos.exe"
+  cp "bin/$arch/fake-server.exe" "$sim/realmd.exe"
+  cp tests/smoke.conf.example "$sim/restart.conf"
+  cp LICENSE docs/SMOKE-TEST.md "$sim/"
+  cp notices/* "$sim/notices/"
+  printf '%s\n' "Simulation kit; skip login startup registration." > "$sim/MaWatch.simulation"
+  sim_out="$PWD/dist/MaWatch-Simulation-Windows-$arch.zip"
+  rm -f "$sim_out"
+  (cd "$sim"; zip -q -r "$sim_out" .)
 done
-(cd dist; sha256sum MaWatch-Windows-{x86,x64}.zip > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+bash tests/simulation-package.sh
+(cd dist; sha256sum MaWatch-Windows-{x86,x64}.zip MaWatch-Simulation-Windows-{x86,x64}.zip > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)

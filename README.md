@@ -20,10 +20,12 @@
 
 标题栏显示 Git 短提交号和 UTC 编译时间。界面支持简体中文和英文，自动按 Windows 首选界面语言选择，也可手动指定。运行时长和进程启动次数为本次会话；最多保留 200 条近期事件。
 
+想先用假服务试一遍？下载同架构的 `MaWatch-Simulation-Windows-x86.zip` 或 `MaWatch-Simulation-Windows-x64.zip`。内含 MaWatch、两个假服务和测试配置，解压到独立测试环境即可双击运行。两只假 EXE 不属于正式包，且模拟模式不登记登录自启。[模拟步骤](docs/SMOKE-TEST.md)
+
 ## 开发与发布
 
 - 本地检查：`bash scripts/check.sh`（需要 g++、Python/Pillow）。
-- 构建：先运行 `bash scripts/toolchain.sh /tmp/mawatch-tools`，再设置 `TOOLCHAIN` 为解出的工具链 `bin` 目录并运行 `bash build.sh`。运行 `bash scripts/package.sh` 生成两个 ZIP 和 `SHA256SUMS.txt`。
+- 构建：先运行 `bash scripts/toolchain.sh /tmp/mawatch-tools`，再设置 `TOOLCHAIN` 为解出的工具链 `bin` 目录并运行 `bash build.sh`。运行 `bash scripts/package.sh` 生成正式版和模拟版的四个 ZIP，以及 `SHA256SUMS.txt`。
 - 默认分支为 `master`。推送 `master` 或发起 PR 会构建，不会发布；推送如 `v0.1.0-preview.1` 的版本标签会创建预览 Release，`v1.0.0` 则创建普通 Release。
 - [详细配置、操作和验收步骤](docs/reference.zh-CN.md)
 

@@ -56,7 +56,7 @@ HICON appIcon=nullptr;
 UINT taskbarCreated=0, activateMessage=0;
 constexpr wchar_t appClass[]=L"MAWatchNative";
 constexpr wchar_t activationName[]=L"MAWatch.Native.ActivateWindow.v1";
-bool trayReady=false;
+bool trayReady=false,simulationMode=false;
 bool showConsoles=true;
 constexpr int showId=1,hideId=2,retryId=3,settingsId=4,authorId=5;
 constexpr wchar_t authorUrl[]=L"https://github.com/chenmins";
@@ -249,11 +249,12 @@ bool activateExisting(bool wait){
   return false;
 }
 void refreshLabels(HWND w){
-  const auto title=std::wstring(L"MaWatch | Git ")+MAWATCH_GIT+L" | "+MAWATCH_BUILD_UTC;
+  const auto title=std::wstring(simulationMode?tr(L"MaWatch [SIMULATION] | Git ",L"MaWatch [模拟] | Git "):L"MaWatch | Git ")+MAWATCH_GIT+L" | "+MAWATCH_BUILD_UTC;
   SetWindowTextW(w,title.c_str());
   const int ids[]={showId,hideId,retryId,settingsId,authorId,desktop::startupId};
   const wchar_t* labels[]={tr(L"Show",L"显示控制台"),tr(L"Hide",L"隐藏控制台"),tr(L"Retry",L"重试"),tr(L"Settings",L"设置"),tr(L"Author GitHub",L"作者 GitHub"),tr(L"Start with Windows (after sign-in)",L"登录 Windows 后自动启动")};
   for(unsigned k=0;k<6;++k)SetDlgItemTextW(w,ids[k],labels[k]);
+  if(simulationMode)SetDlgItemTextW(w,desktop::startupId,tr(L"Startup off in simulation mode",L"模拟模式不设置登录自启"));
   updateConsoleButtons(w);renderUptime();renderLog();
 }
 void apply(HWND owner,std::string raw,watch::Language newLang){
@@ -364,7 +365,7 @@ LRESULT CALLBACK ui(HWND w,UINT msg,WPARAM wp,LPARAM lp){
     SendMessageW(startupBox,WM_SETFONT,(WPARAM)font,TRUE);
     if(!SetTimer(w,pollTimer,config.poll,nullptr)||!SetTimer(w,2,1000,nullptr))return -1;
     trayReady=desktop::addTray(w,appIcon);
-    initStartup(w,true);
+    if(simulationMode)EnableWindow(startupBox,FALSE);else initStartup(w,true);
     refreshLabels(w);
     guarded(w,false);return 0;
   }
@@ -381,7 +382,7 @@ LRESULT CALLBACK ui(HWND w,UINT msg,WPARAM wp,LPARAM lp){
     else if(LOWORD(wp)==settingsId){
       if(DialogBoxParamW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(102),w,settings,0)==-1)MessageBoxW(w,tr(L"Cannot open Settings",L"无法打开设置"),L"MA Watch",MB_ICONERROR);
     }
-    else if(LOWORD(wp)==desktop::startupId&&HIWORD(wp)==BN_CLICKED)initStartup(w,false);
+    else if(LOWORD(wp)==desktop::startupId&&HIWORD(wp)==BN_CLICKED&&!simulationMode)initStartup(w,false);
     else if(LOWORD(wp)==showId||LOWORD(wp)==hideId){
       const bool desired=LOWORD(wp)==showId;
       if(desired!=showConsoles){showConsoles=desired;updateConsoleButtons(w);guarded(w,true);}
@@ -417,6 +418,9 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int){
     std::wstring own(32768,L'\0'); DWORD length=GetModuleFileNameW(nullptr,&own[0],DWORD(own.size()));
     if(length==0||length>=own.size())throw std::runtime_error("Cannot identify program directory");
     own.resize(length);ownPath=own;home=std::filesystem::path(own).parent_path().wstring();
+    const auto marker=(std::filesystem::path(home)/L"MaWatch.simulation").wstring();
+    const auto attr=GetFileAttributesW(marker.c_str());
+    simulationMode=attr!=INVALID_FILE_ATTRIBUTES&&!(attr&FILE_ATTRIBUTE_DIRECTORY);
     configPath=(std::filesystem::path(home)/L"restart.conf").wstring();
     configio::ensure(home,configPath,watch::defaultConfig);
     const auto raw=configio::read(configPath);

@@ -18,10 +18,12 @@ Build targets: **Windows 7 SP1 and Windows 10, x86 and x64**. The MSVCRT LLVM-Mi
 
 The title bar shows the short Git commit and UTC build time. The UI supports Simplified Chinese and English with automatic system selection and a manual override. The monitor records its own uptime and per-target successful launches for the current session, and retains only the most recent 200 events.
 
+To try it without MaNGOS, use the separate `MaWatch-Simulation-Windows-x86.zip` or `MaWatch-Simulation-Windows-x64.zip`. It includes the watchdog, two fake console targets, and a ready-to-run configuration. Use an isolated test machine or VM. The fake EXEs are not shipped in the normal package, and the kit does not register login startup. [Simulation steps](docs/SMOKE-TEST.md)
+
 ## Development and release
 
-Run `bash scripts/check.sh` with a C++ compiler and Python/Pillow. Install the pinned cross-toolchain using `bash scripts/toolchain.sh /tmp/mawatch-tools`, set `TOOLCHAIN` to its extracted `bin` directory, and run `bash build.sh`. Run `bash scripts/package.sh` for architecture-specific ZIPs and checksums.
+Run `bash scripts/check.sh` with a C++ compiler and Python/Pillow. Install the pinned cross-toolchain using `bash scripts/toolchain.sh /tmp/mawatch-tools`, set `TOOLCHAIN` to its extracted `bin` directory, and run `bash build.sh`. Run `bash scripts/package.sh` for the normal and simulation ZIPs plus checksums.
 
-Pushes and pull requests to `master` build artifacts without publishing. Push a tag such as `v0.1.0-preview.1` for a prerelease or `v1.0.0` for a regular GitHub Release. Both architectures and `SHA256SUMS.txt` are attached by GitHub Actions.
+Pushes and pull requests to `master` build artifacts without publishing. Push a tag such as `v0.1.0-preview.1` for a prerelease or `v1.0.0` for a regular GitHub Release. Both normal and simulation packages for each architecture and `SHA256SUMS.txt` are attached by GitHub Actions.
 
 The original source and artwork are [MIT-licensed](LICENSE). See [notices](notices/) for bundled third-party notices.

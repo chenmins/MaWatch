@@ -1,9 +1,9 @@
-# scan interval milliseconds
+# SIMULATION ONLY. Do not copy this file to a live server.
 1000
 1
 1
-toy-world.exe
-toy-realm.exe
+mangos.exe
+realmd.exe
 1
 30
 0
