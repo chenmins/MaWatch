@@ -20,7 +20,7 @@
 
 标题栏显示 Git 短提交号和 UTC 编译时间。界面支持简体中文和英文，自动按 Windows 首选界面语言选择，也可手动指定。运行时长和进程启动次数为本次会话；最多保留 200 条近期事件。
 
-想先用假服务试一遍？下载同架构的 `MaWatch-Simulation-Windows-x86.zip` 或 `MaWatch-Simulation-Windows-x64.zip`。内含 MaWatch、两个假服务和测试配置，解压到独立测试环境即可双击运行。两只假 EXE 不属于正式包，且模拟模式不登记登录自启。[模拟步骤](docs/SMOKE-TEST.md)
+想先用假服务试一遍？下载同架构的 `MaWatch-Simulation-Windows-x86.zip` 或 `MaWatch-Simulation-Windows-x64.zip`。内含 MaWatch、模拟 `mangosd.exe` 和 `realmd.exe`，以及测试配置，解压到独立测试环境即可双击运行。两只假 EXE 不属于正式包，且模拟模式不登记登录自启。[模拟步骤](docs/SMOKE-TEST.md)
 
 ## 开发与发布
 

@@ -18,7 +18,7 @@ Build targets: **Windows 7 SP1 and Windows 10, x86 and x64**. The MSVCRT LLVM-Mi
 
 The title bar shows the short Git commit and UTC build time. The UI supports Simplified Chinese and English with automatic system selection and a manual override. The monitor records its own uptime and per-target successful launches for the current session, and retains only the most recent 200 events.
 
-To try it without MaNGOS, use the separate `MaWatch-Simulation-Windows-x86.zip` or `MaWatch-Simulation-Windows-x64.zip`. It includes the watchdog, two fake console targets, and a ready-to-run configuration. Use an isolated test machine or VM. The fake EXEs are not shipped in the normal package, and the kit does not register login startup. [Simulation steps](docs/SMOKE-TEST.md)
+To try it without MaNGOS, use the separate `MaWatch-Simulation-Windows-x86.zip` or `MaWatch-Simulation-Windows-x64.zip`. It includes the watchdog, fake `mangosd.exe` and `realmd.exe` console targets, and a ready-to-run configuration. Use an isolated test machine or VM. The fake EXEs are not shipped in the normal package, and the kit does not register login startup. [Simulation steps](docs/SMOKE-TEST.md)
 
 ## Development and release
 

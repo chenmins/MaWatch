@@ -24,7 +24,7 @@ for arch in x86 x64; do
   unzip -t "$out" | tail -1
   sim="$tmp/sim-$arch"; mkdir -p "$sim/notices"
   cp "bin/$arch/ma-watch.exe" "$sim/MaWatch.exe"
-  cp "bin/$arch/fake-server.exe" "$sim/mangos.exe"
+  cp "bin/$arch/fake-server.exe" "$sim/mangosd.exe"
   cp "bin/$arch/fake-server.exe" "$sim/realmd.exe"
   cp tests/smoke.conf.example "$sim/restart.conf"
   cp LICENSE docs/SMOKE-TEST.md "$sim/"
